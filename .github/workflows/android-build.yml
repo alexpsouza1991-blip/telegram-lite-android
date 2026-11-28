@@ -48,7 +48,7 @@ jobs:
       - name: Instalar dependências do projeto
         run: npm ci
 
-      -       - name: Preparar Android
+      - name: Preparar Android
         working-directory: tauri
         run: ../node_modules/.bin/tauri android init --ci
 
