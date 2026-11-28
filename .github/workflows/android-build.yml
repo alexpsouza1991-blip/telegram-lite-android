@@ -48,11 +48,13 @@ jobs:
       - name: Instalar dependências do projeto
         run: npm ci
 
-      - name: Preparar Android
-        run: npm run tauri -- android init --config tauri/tauri.conf.json
+      -       - name: Preparar Android
+        working-directory: tauri
+        run: ../node_modules/.bin/tauri android init --ci
 
       - name: Compilar APK
-        run: npm run tauri -- android build --apk --config tauri/tauri.conf.json
+        working-directory: tauri
+        run: ../node_modules/.bin/tauri android build --apk --ci
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
